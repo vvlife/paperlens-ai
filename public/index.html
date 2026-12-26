@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PaperLens AI｜試卷拆解官</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PL</div>
+      <div>
+        <h1>PaperLens AI <span>｜試卷拆解官</span></h1>
+        <p>結構化評分表 × 混合判分 × 個性化操練</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge track">AI + Education</span>
+      <span class="badge" id="mode-badge">規則引擎</span>
+      <span class="badge timer" id="timer">0.0s</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>① 輸入試卷與作答</h2>
+        <button class="link-btn" id="reset-btn" title="清空示範資料">重置</button>
+      </div>
+      <label class="field-label" for="paper-input">試卷文字（支援貼上或上傳 .txt / .md）</label>
+      <textarea id="paper-input" rows="10" placeholder="貼上 DSE / STREAM 試題…"></textarea>
+      <div class="input-actions">
+        <input type="file" id="paper-file" accept=".txt,.md,.json" hidden />
+        <button class="ghost" id="load-sample-paper">載入範例試卷</button>
+        <button class="ghost" id="upload-paper">上傳檔案</button>
+      </div>
+
+      <label class="field-label" for="answer-input">學生作答（貼入以進行混合批改）</label>
+      <textarea id="answer-input" rows="5" placeholder="貼上學生答案…"></textarea>
+      <div class="input-actions">
+        <button class="ghost" id="load-sample-answer">載入範例作答</button>
+      </div>
+
+      <button class="primary" id="run-btn">▶ 一鍵 Demo：拆解 → 練習 → 批改</button>
+      <p class="hint" id="status-hint">按「載入範例試卷」或直接按一鍵 Demo，約 1 秒完成全流程。</p>
+    </section>
+
+    <section class="panel output-panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="questions">② 題目結構</button>
+        <button class="tab" data-tab="rubric">③ 評分表 Rubric</button>
+        <button class="tab" data-tab="practice">④ 分層練習</button>
+        <button class="tab" data-tab="grading">⑤ 混合批改</button>
+        <button class="tab" data-tab="teacher">⑥ 教師視圖</button>
+      </nav>
+
+      <div class="tab-body" id="tab-questions">
+        <div class="empty">尚未拆解試卷</div>
+      </div>
+      <div class="tab-body hidden" id="tab-rubric">
+        <div class="toolbar">
+          <div class="toolbar-note" id="rubric-summary">尚未建立評分表</div>
+          <div class="toolbar-actions">
+            <button class="ghost" id="rubric-add">＋ 新增評分點</button>
+            <button class="primary-inline" id="rubric-save">💾 儲存 Rubric 並重新批改</button>
+          </div>
+        </div>
+        <div class="form-msg" id="rubric-msg"></div>
+        <div id="rubric-list"><div class="empty">尚未建立評分表</div></div>
+      </div>
+      <div class="tab-body hidden" id="tab-practice">
+        <div class="toolbar">
+          <div class="toolbar-note"><b>🎯 針對薄弱知識點出題</b><div class="sub" id="practice-focus-hint">先執行 Demo 以取得薄弱知識點</div></div>
+          <div class="toolbar-actions">
+            <select id="target-tier" class="sel"><option value="自動">難度：自動遞進</option><option value="基礎">基礎</option><option value="進階">進階</option><option value="拔尖">拔尖</option></select>
+            <select id="target-count" class="sel"><option value="2">2 題</option><option value="3" selected>3 題</option><option value="4">4 題</option><option value="5">5 題</option></select>
+            <button class="primary-inline" id="target-generate">生成新題</button>
+          </div>
+        </div>
+        <div class="tag-picker" id="target-tags"></div>
+        <div class="form-msg" id="practice-msg"></div>
+        <h3 class="section-title">原有分層練習</h3>
+        <div class="tier-grid" id="practice-list"><div class="empty">尚未生成練習</div></div>
+        <h3 class="section-title">針對薄弱點的新題 <span id="targeted-count" class="pill">0 題</span></h3>
+        <div id="targeted-list"></div>
+      </div>
+      <div class="tab-body hidden" id="tab-grading">
+        <div class="empty">尚未批改</div>
+      </div>
+      <div class="tab-body hidden" id="tab-teacher">
+        <div class="empty">尚無班級數據</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>PaperLens AI · ForgeHacks December 2026 · Open Source</span>
+    <span id="engine-detail">確定性規則 + LLM 語義 × 逐條引用 × 分歧轉人工</span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

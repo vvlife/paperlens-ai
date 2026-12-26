@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vvlife/paperlens-ai/blob/main/rubric.schema.json",
+  "title": "PaperLens AI — Executable Rubric",
+  "description": "Structured rubric items stored in SQLite rubric_items; regex patterns are mirrored into rule_patterns for the deterministic grading layer.",
+  "type": "object",
+  "required": ["questionId", "items"],
+  "properties": {
+    "questionId": { "type": "string", "description": "ID of the source question" },
+    "mode": { "type": "string", "enum": ["rules-only", "hybrid-openrouter", "teacher-edited"] },
+    "detail": { "type": "string" },
+    "totalPoints": { "type": "number", "minimum": 0 },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/rubricItem" }
+    }
+  },
+  "$defs": {
+    "rubricItem": {
+      "type": "object",
+      "required": ["id", "criterion", "points", "keywords", "patterns", "antiPatterns", "knowledgeTag"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^rub_[a-f0-9]+$" },
+        "questionId": { "type": "string" },
+        "position": { "type": "integer", "minimum": 0 },
+        "criterion": { "type": "string", "minLength": 1, "description": "Human-readable scoring point" },
+        "points": { "type": "number", "exclusiveMinimum": 0, "description": "Marks awarded when both layers agree" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Valid JavaScript regex strings stored as positive rules in rule_patterns"
+        },
+        "antiPatterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Regex strings stored as negative rules; a hit forces needs_teacher_review"
+        },
+        "knowledgeTag": { "type": "string", "description": "Tag used for EMA mastery tracking and targeted practice" },
+        "source": { "type": "string", "description": "Generating agent or '教師手動編輯'" }
+      }
+    }
+  }
+}

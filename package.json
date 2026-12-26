@@ -1,0 +1,16 @@
+{
+  "name": "paperlens-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rubric-driven exam grading and personalized practice for DSE / STREAM classrooms",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "license": "MIT"
+}
